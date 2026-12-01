@@ -28,7 +28,6 @@
     },
     "rust-analyzer": {
       "binary": {
-        "ignore_system_version": false,
         "enable_auto_updates": true,
         "allow_binary_download": true
       },
@@ -79,7 +78,7 @@
     },
   },
   "outline_panel": {
-     "dock": "right",
+    "dock": "right",
     "folder_icons": true,
     "file_icons": true,
     "default_width": 300,
@@ -145,6 +144,11 @@
     "restore_unsaved_buffers": false,
   },
   "terminal": {
-      "font_family": "Iosevka Nerd Font Mono",
-  }
+    "shell": {
+      "with_arguments": {
+        "program": "/usr/bin/tmux",
+        "args": ["new"],
+      },
+    },
+  },
 }
