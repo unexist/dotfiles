@@ -52,6 +52,13 @@ if [ -e /usr/bin/sudo ] ; then
     fi
 fi
 
+# kill
+command -v fzf &>/dev/null
+
+if [ $? -eq 0 ]; then
+    alias killx="ps x | awk '{print \$1, \$5}' | fzf --multi | cut -d ' ' -f1 | xargs kill -9"
+fi
+
 # hh
 command -v hstr &>/dev/null
 
@@ -109,8 +116,7 @@ if [ $? -eq 0 ]; then
         function hgdc() {
             local diffs=$(hg status -m -a -r -d . | fzf --tac --no-sort | cut -d ' ' -f2 | xargs )
 
-            hg diff $diffs
-
+            hg diff $diffs | less
             hg ci $diffs
         }
 
@@ -370,7 +376,7 @@ fi
 command -v xclip &>/dev/null
 
 if [ $? -eq 0 ]; then
-    function catx() {
+    function xcat() {
         cat $@ | xclip
     }
 fi
@@ -414,7 +420,7 @@ if [ $? -eq 0 ]; then
     command -v fzf &>/dev/null
 
     if [ $? -eq 0 ]; then
-        function miset() {
+        function misex() {
             mise $(mise tasks | fzf --tac)
         }
     fi
