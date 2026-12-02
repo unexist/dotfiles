@@ -56,7 +56,7 @@ fi
 command -v fzf &>/dev/null
 
 if [ $? -eq 0 ]; then
-    alias killx="ps x | awk '{print \$1, \$5}' | fzf --multi | cut -d ' ' -f1 | xargs kill -9"
+    alias killx="ps x | awk '{print \$1, \$5}' | fzf --multi | cut -d ' ' -f1 | xargs -r kill -9"
 fi
 
 # hh
@@ -110,18 +110,18 @@ if [ $? -eq 0 ]; then
 
     if [ $? -eq 0 ]; then
         function hgd() {
-            hg diff $(hg status -m -a -r -d . | fzf --tac --no-sort | cut -d ' ' -f2 | xargs)
+            hg diff $(hg status -m -a -r -d . | fzf --tac --no-sort | cut -d ' ' -f2 | xargs -r)
         }
 
         function hgdc() {
-            local diffs=$(hg status -m -a -r -d . | fzf --tac --no-sort | cut -d ' ' -f2 | xargs )
+            local diffs=$(hg status -m -a -r -d . | fzf --tac --no-sort | cut -d ' ' -f2 | xargs -r)
 
             hg diff $diffs | less
             hg ci $diffs
         }
 
         function hgc() {
-            hg ci $(hg status -m -a -r -d . | fzf --multi --tac --no-sort | cut -d ' ' -f2 | xargs)
+            hg ci $(hg status -m -a -r -d . | fzf --multi --tac --no-sort | cut -d ' ' -f2 | xargs -r)
         }
     fi
 fi
@@ -137,11 +137,11 @@ if [ $? -eq 0 ]; then
 
     if [ $? -eq 0 ]; then
         function gitd() {
-            git diff $(git status --untracked-files=no --short | fzf --tac --no-sort | cut -d ' ' -f3 | xargs)
+            git diff $(git status --untracked-files=no --short | fzf --tac --no-sort | cut -d ' ' -f3 | xargs -r)
         }
 
         function gitc() {
-            git commit $(git status --untracked-files=no --short | fzf --multi --tac --no-sort | cut -d ' ' -f3 | xargs)
+            git commit $(git status --untracked-files=no --short | fzf --multi --tac --no-sort | cut -d ' ' -f3 | xargs -r)
         }
     fi
 fi
@@ -272,7 +272,7 @@ if [ $? -eq 0 ]; then
     alias kip="kubectl ipick"
     alias kpf="kubectl port-forward"
 
-    alias kdp="kubectl get pods | fzf --multi --tac --no-sort | cut -d ' ' -f1 | xargs kubectl delete pod"
+    alias kdp="kubectl get pods | fzf --multi --tac --no-sort | cut -d ' ' -f1 | xargs -r kubectl delete pod"
 
     # Add custom plugins to path
     if [ -d "$HOME/Projects/kubectl-plugins/bin" ] ; then
@@ -311,12 +311,12 @@ if [ $? -eq 0 ]; then
     alias pd="podman"
 
     alias pdls="podman ps -a --pod --format 'table {{.ID}} {{.Image}} {{.Status}} {{.Names}} {{.PodName}}'"
-    alias pdrc="podman ps -a | fzf --multi --tac --no-sort | cut -d ' ' -f1 | xargs podman rm -f"
-    alias pdrp="podman pod ls | fzf --multi --tac --no-sort | cut -d ' ' -f1 | xargs podman pod rm -f"
-    alias pdic="podman ps -a | fzf --multi --tac --no-sort | cut -d ' ' -f1 | xargs podman inspect"
-    alias pdip="podman pod ls | fzf --tmux --center --multi --tac --no-sort | cut -d ' ' -f1 | xargs podman inspect"
-    alias pdsrp="podman secret ls | fzf --multi --tac --no-sort | cut -d ' ' -f1 | xargs podman secret rm"
-    alias pdir="podman image ls | fzf --multi --tac --no-sort | cut -d ' ' -f1 | xargs podman image rm"
+    alias pdrc="podman ps -a | fzf --multi --tac --no-sort | cut -d ' ' -f1 | xargs -r podman rm -f"
+    alias pdrp="podman pod ls | fzf --multi --tac --no-sort | cut -d ' ' -f1 | xargs -r podman pod rm -f"
+    alias pdic="podman ps -a | fzf --multi --tac --no-sort | cut -d ' ' -f1 | xargs -r podman inspect"
+    alias pdip="podman pod ls | fzf --tmux --center --multi --tac --no-sort | cut -d ' ' -f1 | xargs -r podman inspect"
+    alias pdsrp="podman secret ls | fzf --multi --tac --no-sort | cut -d ' ' -f1 | xargs -r podman secret rm"
+    alias pdir="podman image ls | fzf --multi --tac --no-sort | cut -d ' ' -f1 | xargs -r podman image rm"
     alias pdps="podman ps -a --pod --format 'table {{.ID}} {{.Image}} {{.Status}} {{.Names}} {{.PodName}}'"
     alias pdonce="podman run -it --rm"
 
