@@ -432,7 +432,7 @@ tag "mplayer" do
 end
 
 tag "omni" do
-    match  "dialog|subtly|python|gtk.rb|display|pychrom|skype|xev|exe|<unknown>|plugin-container|tester.rb|blueman-applet|nm-tray|mupdf|vdpau|vlc"
+    match  "dialog|subtly|python|gtk.rb|display|pychrom|skype|xev|exe|<unknown>|plugin-container|tester.rb|blueman-applet|nm-tray|mupdf|vdpau|vlc|xdg-desktop-portal-gtk"
     set    :sticky, :floating
 end
 
