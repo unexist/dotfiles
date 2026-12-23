@@ -360,7 +360,7 @@ RE_EDITOR = "app.liten.Gram|jetbrains-[idea|goland|rustrover|clion]"
 
 tag "rambox" do
     match instance: "rambox"
-    gravity :center
+    gravity :top
 end
 
 tag "terms" do
@@ -369,34 +369,21 @@ tag "terms" do
     set      :resize
 end
 
-tag "top" do
-    match    "term1"
-    gravity :top
+tag "rambox" do
+    match    "rambox"
+    gravity  :top
 end
 
-tag "bottom" do
+tag "term1" do
+    match   "term1"
+    gravity :center
+    set      :resize
+end
+
+tag "term2" do
     match   "term2"
     gravity :bottom
-end
-
-tag "one" do
-    match   "term2"
-    gravity :bottom_left
-end
-
-tag "four" do
-    match   RE_EDITOR
-    gravity :left
-end
-
-tag "six" do
-    match   RE_BROWSER
-    gravity :right
-end
-
-tag "seven" do
-    match   "term1"
-    gravity :top_left
+    set      :resize
 end
 
 tag "scratch" do
@@ -492,14 +479,14 @@ end
 # Views {{{
 diamond = "#{ENV["HOME"]}/.local/share/icons/black_diamond_with_question_mark.xbm"
 
-view "comm" do
-    match "rambox"
+view "terms" do
+    match "term1"
     icon  diamond
     set   :icons_only
 end
 
-view "terms" do
-    match "terms|top|bottom"
+view "mixed" do
+    match "rambox|term2"
     icon  diamond
     set   :icons_only
 end
